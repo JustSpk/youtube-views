@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login Demo</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="card">
+      <!-- Shown when you are logged OUT -->
+      <section id="auth-view">
+        <h1>Welcome 👋</h1>
+        <div class="tabs">
+          <button id="show-login" class="tab active" type="button">Log in</button>
+          <button id="show-signup" class="tab" type="button">Sign up</button>
+        </div>
+
+        <form id="login-form">
+          <label>Email <input name="email" type="email" required /></label>
+          <label>Password <input name="password" type="password" required /></label>
+          <button type="submit">Log in</button>
+        </form>
+
+        <form id="signup-form" hidden>
+          <label>Name <input name="name" required minlength="2" /></label>
+          <label>Email <input name="email" type="email" required /></label>
+          <label>Password <input name="password" type="password" required minlength="6" /></label>
+          <button type="submit">Create account</button>
+        </form>
+
+        <p id="message" class="message" role="status"></p>
+      </section>
+
+      <!-- Shown when you are logged IN -->
+      <section id="profile-view" hidden>
+        <h1>Hello, <span id="profile-name"></span> 🎉</h1>
+        <p>You are logged in. This data came from <code>GET /api/me</code>:</p>
+        <pre id="profile-data"></pre>
+        <button id="logout" type="button">Log out</button>
+      </section>
+    </main>
+
+    <!-- Bun turns this TypeScript file into JavaScript for the browser -->
+    <script type="module" src="./app.ts"></script>
+  </body>
+</html>

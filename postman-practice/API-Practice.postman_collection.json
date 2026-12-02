@@ -1,0 +1,1302 @@
+{
+  "info": {
+    "name": "API Practice - Free Public APIs",
+    "description": "Learn Postman with free public APIs. You don't need to sign up or get an API key.\n\nWork through folders 1 to 7 in order. Each request has a short note and tests. To run everything, open the collection's menu and choose **Run**.\n\n**These are shared public services:** don't enter real passwords or personal details, and don't send large numbers of requests.\n\nAPIs: JSONPlaceholder, DummyJSON, Postman Echo, PokeAPI and Open-Meteo.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. First GET requests",
+      "description": "GET reads data. After each Send, look at the status code, time, size, Body and Headers.",
+      "item": [
+        {
+          "name": "Get one post",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{jsonUrl}}/posts/1",
+              "host": [
+                "{{jsonUrl}}"
+              ],
+              "path": [
+                "posts",
+                "1"
+              ]
+            },
+            "description": "Click **Send**. Find the status code and the `title` field.\n\n**Try:** change the 1 in the URL to 5.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"post id is 1\", () => pm.expect(body.id).to.eql(1));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get all users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{jsonUrl}}/users",
+              "host": [
+                "{{jsonUrl}}"
+              ],
+              "path": [
+                "users"
+              ]
+            },
+            "description": "This returns an **array** `[ ]`. The previous request returned one **object** `{ }`.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"returns a list of 10 users\", () => pm.expect(body).to.be.an('array').with.lengthOf(10));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get a Pokemon",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{pokeUrl}}/pokemon/pikachu",
+              "host": [
+                "{{pokeUrl}}"
+              ],
+              "path": [
+                "pokemon",
+                "pikachu"
+              ]
+            },
+            "description": "Real APIs often return nested JSON. Find `types[0].type.name`.\n\n**Try:** replace `pikachu` with `charizard`. The name test will fail. Why?",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"name is pikachu\", () => pm.expect(body.name).to.eql('pikachu'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get the weather in Mysuru",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{weatherUrl}}/forecast?latitude=12.30&longitude=76.64&current=temperature_2m",
+              "host": [
+                "{{weatherUrl}}"
+              ],
+              "path": [
+                "forecast"
+              ],
+              "query": [
+                {
+                  "key": "latitude",
+                  "value": "12.30"
+                },
+                {
+                  "key": "longitude",
+                  "value": "76.64"
+                },
+                {
+                  "key": "current",
+                  "value": "temperature_2m"
+                }
+              ]
+            },
+            "description": "Live data. Open the **Params** tab and change the latitude and longitude to your home town.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"has a temperature\", () => pm.expect(body.current.temperature_2m).to.be.a('number'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Query parameters",
+      "description": "Query parameters come after `?` and are joined with `&`. Edit them in the Params tab.",
+      "item": [
+        {
+          "name": "Filter: comments on one post",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{jsonUrl}}/comments?postId=1",
+              "host": [
+                "{{jsonUrl}}"
+              ],
+              "path": [
+                "comments"
+              ],
+              "query": [
+                {
+                  "key": "postId",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "**Filtering:** returns only the comments for post 1.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"every comment is for post 1\", () => body.forEach(c => pm.expect(c.postId).to.eql(1)));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Search products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{dummyUrl}}/products/search?q=phone",
+              "host": [
+                "{{dummyUrl}}"
+              ],
+              "path": [
+                "products",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "phone"
+                }
+              ]
+            },
+            "description": "**Searching:** change `q` to `laptop`.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "protocolProfileBehavior": {
+            "disableCookies": true
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"has a products list\", () => pm.expect(body.products).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Pagination: page 3",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{dummyUrl}}/products?limit=5&skip=10&select=title,price",
+              "host": [
+                "{{dummyUrl}}"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "5"
+                },
+                {
+                  "key": "skip",
+                  "value": "10"
+                },
+                {
+                  "key": "select",
+                  "value": "title,price"
+                }
+              ]
+            },
+            "description": "**Pagination:** 5 products per page. Skipping 10 gives page 3.\n\n**Question:** what should `skip` be for page 4?",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "protocolProfileBehavior": {
+            "disableCookies": true
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"returns 5 products\", () => pm.expect(body.products).to.have.lengthOf(5));",
+                  "pm.test(\"skipped 10\", () => pm.expect(body.skip).to.eql(10));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sort by price",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{dummyUrl}}/products?sortBy=price&order=asc&limit=5",
+              "host": [
+                "{{dummyUrl}}"
+              ],
+              "path": [
+                "products"
+              ],
+              "query": [
+                {
+                  "key": "sortBy",
+                  "value": "price"
+                },
+                {
+                  "key": "order",
+                  "value": "asc"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            },
+            "description": "**Sorting:** change `order` to `desc`. The price test will fail. Why?",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "protocolProfileBehavior": {
+            "disableCookies": true
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "const prices = body.products.map(p => p.price);",
+                  "pm.test(\"prices go from low to high\", () => pm.expect(prices).to.eql([...prices].sort((a, b) => a - b)));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. CRUD",
+      "description": "Create, Read, Update, Delete. JSONPlaceholder **pretends** to save changes, so nothing is really stored. If you create post 101, GET /posts/101 still returns 404.",
+      "item": [
+        {
+          "name": "Create a post (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{jsonUrl}}/posts",
+              "host": [
+                "{{jsonUrl}}"
+              ],
+              "path": [
+                "posts"
+              ]
+            },
+            "description": "Open **Body > raw > JSON**. The reply is **201 Created** with a new id. The post is not really saved.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"My first post\",\n  \"body\": \"Hello from Postman\",\n  \"userId\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 201\", () => pm.response.to.have.status(201));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"has a new id\", () => pm.expect(body).to.have.property('id'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read a post (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{jsonUrl}}/posts/1",
+              "host": [
+                "{{jsonUrl}}"
+              ],
+              "path": [
+                "posts",
+                "1"
+              ]
+            },
+            "description": "Look at all four fields before you try PUT and PATCH.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Replace a post (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{jsonUrl}}/posts/1",
+              "host": [
+                "{{jsonUrl}}"
+              ],
+              "path": [
+                "posts",
+                "1"
+              ]
+            },
+            "description": "**PUT** replaces the whole item, so send every field.\n\n**Try:** remove `body` and Send. It is missing from the reply.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"title\": \"Replaced title\",\n  \"body\": \"Replaced text\",\n  \"userId\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"title was replaced\", () => pm.expect(body.title).to.eql('Replaced title'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update a post (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{jsonUrl}}/posts/1",
+              "host": [
+                "{{jsonUrl}}"
+              ],
+              "path": [
+                "posts",
+                "1"
+              ]
+            },
+            "description": "**PATCH** changes only the fields you send. `body` and `userId` are still in the reply.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Only the title changed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"title changed\", () => pm.expect(body.title).to.eql('Only the title changed'));",
+                  "pm.test(\"other fields are still there\", () => pm.expect(body).to.include.keys('body', 'userId'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete a post (DELETE)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{jsonUrl}}/posts/1",
+              "host": [
+                "{{jsonUrl}}"
+              ],
+              "path": [
+                "posts",
+                "1"
+              ]
+            },
+            "description": "This API returns **200** with `{}`. Many APIs, including CampusHub, return **204 No Content**.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. Headers and bodies",
+      "description": "Postman Echo sends back what it receives, so you can see exactly what Postman sent.",
+      "item": [
+        {
+          "name": "Send a custom header",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student",
+                "value": "VVIET"
+              }
+            ],
+            "url": {
+              "raw": "{{echoUrl}}/headers",
+              "host": [
+                "{{echoUrl}}"
+              ],
+              "path": [
+                "headers"
+              ]
+            },
+            "description": "Open the **Headers** tab, then find `x-student` in the reply.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"header was received\", () => pm.expect(body.headers['x-student']).to.eql('VVIET'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Send a JSON body",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{echoUrl}}/post",
+              "host": [
+                "{{echoUrl}}"
+              ],
+              "path": [
+                "post"
+              ]
+            },
+            "description": "Compare the `json` field in the reply with what you sent. Check the `content-type` header too.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Asha\",\n  \"course\": \"Full Stack\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"JSON was received\", () => pm.expect(body.json.course).to.eql('Full Stack'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Send a form",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{echoUrl}}/post",
+              "host": [
+                "{{echoUrl}}"
+              ],
+              "path": [
+                "post"
+              ]
+            },
+            "description": "Uses **x-www-form-urlencoded**, like a basic HTML form. The data is now in the `form` field.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "name",
+                  "value": "Asha"
+                },
+                {
+                  "key": "course",
+                  "value": "Full Stack"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"form was received\", () => pm.expect(body.form.course).to.eql('Full Stack'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5. Status codes",
+      "description": "2xx = success, 4xx = a problem with the request, 5xx = a problem on the server. These tests **expect** the error codes, so they should pass.",
+      "item": [
+        {
+          "name": "Not found (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{jsonUrl}}/posts/9999",
+              "host": [
+                "{{jsonUrl}}"
+              ],
+              "path": [
+                "posts",
+                "9999"
+              ]
+            },
+            "description": "A real 404: post 9999 does not exist.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Wrong login (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{dummyUrl}}/auth/login",
+              "host": [
+                "{{dummyUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "The password is wrong on purpose. This API returns **400**. Many APIs return **401** for a wrong login.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"emilys\",\n  \"password\": \"wrong\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "protocolProfileBehavior": {
+            "disableCookies": true
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 400\", () => pm.response.to.have.status(400));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"explains the error\", () => pm.expect(body).to.have.property('message'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "No token (401)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{dummyUrl}}/auth/me",
+              "host": [
+                "{{dummyUrl}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            },
+            "description": "**401** means you are not logged in, or your token is not valid. No token is sent here.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "protocolProfileBehavior": {
+            "disableCookies": true
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Forbidden (403)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{echoUrl}}/status/403",
+              "host": [
+                "{{echoUrl}}"
+              ],
+              "path": [
+                "status",
+                "403"
+              ]
+            },
+            "description": "**403** means the server knows who you are, but you are not allowed. Postman Echo only returns the code you ask for. It is not checking permissions.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Server error (500)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{echoUrl}}/status/500",
+              "host": [
+                "{{echoUrl}}"
+              ],
+              "path": [
+                "status",
+                "500"
+              ]
+            },
+            "description": "A practice **500**. Change the number in the URL to see other codes.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 500\", () => pm.response.to.have.status(500));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Slow reply (2 seconds)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{echoUrl}}/delay/2",
+              "host": [
+                "{{echoUrl}}"
+              ],
+              "path": [
+                "delay",
+                "2"
+              ]
+            },
+            "description": "Look at the **time** next to the status code.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"took about 2 seconds or more\", () => pm.expect(pm.response.responseTime).to.be.above(1900));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6. Login and tokens",
+      "description": "Send these in order. **Login** saves the token, and the next request uses it. The username and password are public demo values from DummyJSON. Never enter your real password.",
+      "item": [
+        {
+          "name": "Basic Auth",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{echoUrl}}/basic-auth",
+              "host": [
+                "{{echoUrl}}"
+              ],
+              "path": [
+                "basic-auth"
+              ]
+            },
+            "description": "Open the **Authorization** tab. Postman sends the public demo username and password in a header.",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "postman",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "password",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"login worked\", () => pm.expect(body.authenticated).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login and save the token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{dummyUrl}}/auth/login",
+              "host": [
+                "{{dummyUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Open **Scripts > Post-response**. The last line saves the token in the collection variable `token`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"emilys\",\n  \"password\": \"emilyspass\",\n  \"expiresInMins\": 30\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "protocolProfileBehavior": {
+            "disableCookies": true
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"got a token\", () => pm.expect(body.accessToken).to.be.a('string'));",
+                  "pm.collectionVariables.set(\"token\", body.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "My profile (uses the token)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{dummyUrl}}/auth/me",
+              "host": [
+                "{{dummyUrl}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            },
+            "description": "Run **Login and save the token** first. The **Authorization** tab uses `{{token}}`. The token lasts 30 minutes.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "protocolProfileBehavior": {
+            "disableCookies": true
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"logged in as emilys\", () => pm.expect(body.username).to.eql('emilys'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid token (401)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{dummyUrl}}/auth/me",
+              "host": [
+                "{{dummyUrl}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            },
+            "description": "This token is made up, so the API should refuse it.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "not-a-real-token",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "protocolProfileBehavior": {
+            "disableCookies": true
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "7. Variables and chaining",
+      "description": "Save a value from one reply and use it in the next request. Send these in order.",
+      "item": [
+        {
+          "name": "Random values",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{echoUrl}}/post",
+              "host": [
+                "{{echoUrl}}"
+              ],
+              "path": [
+                "post"
+              ]
+            },
+            "description": "`{{$randomFullName}}` and `{{$guid}}` are built into Postman. Send twice and compare the replies.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"{{$guid}}\",\n  \"name\": \"{{$randomFullName}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"name was filled in\", () => pm.expect(body.json.name).to.not.include('{{'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get a post and save its userId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{jsonUrl}}/posts/15",
+              "host": [
+                "{{jsonUrl}}"
+              ],
+              "path": [
+                "posts",
+                "15"
+              ]
+            },
+            "description": "The script saves `userId` for the next request.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set(\"userId\", body.userId);",
+                  "pm.test(\"has a userId\", () => pm.expect(body.userId).to.be.a('number'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get the author",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{jsonUrl}}/users/{{userId}}",
+              "host": [
+                "{{jsonUrl}}"
+              ],
+              "path": [
+                "users",
+                "{{userId}}"
+              ]
+            },
+            "description": "Hover over `{{userId}}` in the URL to see the saved value.",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"got the right user\", () => pm.expect(body.id).to.eql(Number(pm.collectionVariables.get('userId'))));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "jsonUrl",
+      "value": "https://jsonplaceholder.typicode.com",
+      "type": "string"
+    },
+    {
+      "key": "dummyUrl",
+      "value": "https://dummyjson.com",
+      "type": "string"
+    },
+    {
+      "key": "echoUrl",
+      "value": "https://postman-echo.com",
+      "type": "string"
+    },
+    {
+      "key": "pokeUrl",
+      "value": "https://pokeapi.co/api/v2",
+      "type": "string"
+    },
+    {
+      "key": "weatherUrl",
+      "value": "https://api.open-meteo.com/v1",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

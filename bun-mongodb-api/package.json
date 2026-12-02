@@ -1,0 +1,17 @@
+{
+  "name": "bun-mongodb-api",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "bun --watch src/server.ts",
+    "start": "bun src/server.ts",
+    "typecheck": "bun check"
+  },
+  "dependencies": {
+    "mongoose": "^9.13.1"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^7.0.2"
+  }
+}
